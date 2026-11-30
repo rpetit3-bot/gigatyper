@@ -131,12 +131,7 @@ The suite uses [pytest](https://docs.pytest.org/). Create a development environm
 ```bash
 conda create -n gigatyper-dev -c conda-forge -c bioconda gigatyper pytest
 conda activate gigatyper-dev
-```
-
-Set `PYTHONNOUSERSITE=1` so the environment's `rich_click` is used instead of a user-site copy:
-
-```bash
-PYTHONNOUSERSITE=1 python -m pytest tests/ -v
+python -m pytest tests/ -v
 ```
 
 `test_cli_end_to_end` runs the real `mlst` against `tests/data/ecoli.fna.gz`; the remaining tests are unit-level and need no `mlst`.

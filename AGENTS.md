@@ -4,20 +4,20 @@ Wrapper around `mlst` that runs every scheme relevant to one sample and emits CD
 
 ## Commands
 
-Always use the repo env. Set `PYTHONNOUSERSITE=1` so the user-site `rich_click` in `~/.local` cannot shadow the env copy.
+Always use the repo env.
 
 ```bash
 conda env create -f environment.yml
 
 # unit tests (no mlst or network needed)
-PYTHONNOUSERSITE=1 conda run -n gigatyper-dev python -m pytest tests/ -v
+conda run -n gigatyper-dev python -m pytest tests/ -v
 
 # dependency check and CLI
 conda run -n gigatyper-dev bin/gigatyper --check
 conda run -n gigatyper-dev bin/gigatyper --help
 
 # end-to-end with real mlst
-PYTHONNOUSERSITE=1 conda run -n gigatyper-dev bin/gigatyper --input tests/data/ecoli.fna.gz --silent
+conda run -n gigatyper-dev bin/gigatyper --input tests/data/ecoli.fna.gz --silent
 ```
 
 `.contexted.yml` holds the `check` and `test` commands. Docs: `README.md` is the user manual, `llms.txt` is the file index, `CHANGELOG.md` is history. Keep all three in sync with behavior.

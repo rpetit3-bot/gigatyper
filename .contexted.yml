@@ -1,4 +1,4 @@
 commands:
-  check: PYTHONNOUSERSITE=1 conda run -n gigatyper-dev bin/gigatyper --check
-  test: PYTHONNOUSERSITE=1 conda run -n gigatyper-dev python -m pytest tests/ -v
+  check: conda run -n gigatyper-dev bin/gigatyper --check
+  test: conda run -n gigatyper-dev python -m pytest tests/ -v
 allow: []
